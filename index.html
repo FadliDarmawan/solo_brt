@@ -1676,7 +1676,16 @@ applySheetState("peek", false);
 // (warisan dari versi Jogja) soal kenapa ini TIDAK boleh ditebak. Tombol
 // "Show final destination" nonaktif untuk koridor yang belum masuk di sini,
 // bukannya salah diam-diam. Isi manual per koridor kalau datanya sudah pasti.
-const ROUTE_DIRECTIONS = {};
+const ROUTE_DIRECTIONS = {
+  // S2: Terminal Tirtonadi (Solo) <-> MPP Wonogiri. Round trip: start ->
+  // wayback ("up", arah Wonogiri) -> end (== start, "down", arah Tirtonadi).
+  // Nama harus persis sama dengan stops di routes/S2.json.
+  "S2": {
+    start: "Terminal Tirtonadi",
+    wayback: "MPP Wonogiri",
+    end: "Terminal Tirtonadi"
+  }
+};
 
 const ROUTE_WAYPOINTS = Object.fromEntries(
   Object.entries(ROUTE_DIRECTIONS).map(([routeId, dirs]) => [
